@@ -1,0 +1,13 @@
+[project]
+name = "utternow-call-service"
+version = "0.1.0"
+description = "UtterNow Call Service — multi-tenant voice bot"
+requires-python = ">=3.10"
+dependencies = [
+    "pipecat-ai[websocket,google,runner]==0.0.108",
+    "pipecatcloud>=0.2.20",
+    "asyncpg>=0.30.0",
+    "cryptography>=44.0.0",
+    "httpx>=0.28.0",
+    "loguru>=0.7.0",
+]
