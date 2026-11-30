@@ -1,4 +1,4 @@
-# UtterNow
+# Saysure
 
 Multi-tenant AI voice assistant platform that handles inbound phone calls with AI agents powered by Google Gemini Live, integrates with ServiceNow for ticket management, and stores knowledge base documents in Azure Blob Storage.
 

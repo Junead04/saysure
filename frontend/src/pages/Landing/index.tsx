@@ -6,6 +6,7 @@ import {
   CheckCircle,
   FileText,
   Handshake,
+  KeyRound,
   Lock,
   Menu,
   Phone,
@@ -14,7 +15,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react'
-import VoxletLogo from '../../components/VoxletLogo'
+import SaysureLogo from '../../components/VoxletLogo'
 import LiveCallDemo from '../../components/LiveCallDemo'
 import shotAgent from '../../assets/landing/step-agent.png'
 import shotNumber from '../../assets/landing/step-number.png'
@@ -45,6 +46,7 @@ const NAV_LINKS = [
   { href: '#results', label: 'Results' },
   { href: '#security', label: 'Security' },
   { href: '#getting-started', label: 'Get started' },
+  { href: '#faq', label: 'FAQ' },
 ]
 
 const STATS = [
@@ -122,7 +124,7 @@ const SECURITY = [
   { icon: CheckCircle, title: 'Consent first', text: 'Details are saved only after the caller says yes to the read-back.' },
   { icon: Phone, title: 'Fixed recipients', text: 'Emails go only to an approved list.' },
   { icon: Lock, title: 'No sensitive data', text: 'Never asks for card numbers, passwords or government ID numbers.' },
-  { icon: Lock, title: 'Encrypted', text: 'In transit and at rest. Keys kept in a secrets manager.' },
+  { icon: KeyRound, title: 'Encrypted', text: 'In transit and at rest. Keys kept in a secrets manager.' },
   { icon: FileText, title: 'Built for DPDP', text: 'Collects only what is needed and deletes it on schedule.' },
 ]
 
@@ -180,7 +182,7 @@ export default function LandingPage() {
       <header className="lp-nav">
         <div className="lp-nav-inner">
           <Link to="/" aria-label="Saysure home" style={{ textDecoration: 'none', display: 'inline-flex' }}>
-            <VoxletLogo size={28} />
+            <SaysureLogo size={28} />
           </Link>
           <nav className="lp-nav-links" aria-label="Main">
             {NAV_LINKS.map((l) => (
@@ -189,7 +191,7 @@ export default function LandingPage() {
           </nav>
           <div className="lp-nav-actions">
             <Link to="/login" className="lp-signin">Sign in</Link>
-            <Link to="/login" className="lp-btn-primary small">Book a demo</Link>
+            <Link to="/login" className="lp-btn-primary small">Get started</Link>
             <button
               className="lp-menu-btn"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -208,7 +210,7 @@ export default function LandingPage() {
             <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</a>
           ))}
           <Link to="/login" style={{ color: 'var(--color-accent)', borderBottom: 'none' }}>
-            Book a demo
+            Get started
           </Link>
         </nav>
       )}
@@ -231,9 +233,16 @@ export default function LandingPage() {
               </p>
               <div className="lp-hero-ctas">
                 <Link to="/login" className="lp-btn-primary lp-shine">
-                  Book a demo <ArrowRight size={16} />
+                  Get started <ArrowRight size={16} />
                 </Link>
                 <a href="#how-it-works" className="lp-btn-secondary">See how it works</a>
+              </div>
+              <div style={{ display: 'flex', gap: 20, marginTop: 20, flexWrap: 'wrap' }}>
+                {['Inbound and outbound', "The caller's language and accent", 'Live in 6–8 weeks'].map((chip) => (
+                  <span key={chip} style={{ fontSize: 12.5, color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <CheckCircle size={13} style={{ color: 'var(--color-accent)' }} /> {chip}
+                  </span>
+                ))}
               </div>
             </div>
             <div className="lp-hero-visual">
@@ -266,6 +275,11 @@ export default function LandingPage() {
             <p className="lp-pricing-note" style={{ marginTop: 20 }}>
               Live today in call centres, IT helpdesks and collections. Figures from Sash.Ai Voice production deployments.
             </p>
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 20 }}>
+              <span className="lp-hero-badge" style={{ fontSize: 12 }}>
+                <ShieldCheck size={13} /> Built for India's DPDP Act · Encrypted in transit and at rest
+              </span>
+            </div>
           </div>
         </section>
 
@@ -380,21 +394,33 @@ export default function LandingPage() {
             <div className="lp-reveal" style={{ marginBottom: 32 }}>
               <div className="lp-tile tint" style={{ padding: '32px 28px' }}>
                 <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-accent)', letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: 12 }}>
-                  Indian Hospitality Company · Collections
+                  Indian Insurance Company · Renewals
                 </div>
-                <h3 style={{ fontSize: '1.4rem', marginBottom: 12 }}>Hotel commissions, collected on time.</h3>
+                <h3 style={{ fontSize: '1.4rem', marginBottom: 12 }}>Policy renewals, without the missed calls.</h3>
                 <p style={{ maxWidth: '52rem' }}>
-                  Hotels owe commission for every stay, due at the end of the credit period.
-                  Five people chased it by phone, 80 calls each a day.
+                  Thousands of policies lapse every month because agents can't reach every policyholder in time.
+                  A team of eight made renewal calls all day and still missed a third of them.
                 </p>
+                <ol style={{ margin: '20px 0 0', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  {[
+                    'Calls every policyholder whose renewal is due — in their language',
+                    'Answers their questions from approved policy content and confirms intent to renew',
+                    'Passes on only the cases that need a human agent to close',
+                  ].map((step, i) => (
+                    <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13.5, color: 'var(--color-text-muted)' }}>
+                      <span style={{ minWidth: 22, height: 22, borderRadius: 9999, background: 'var(--color-accent)', color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700 }}>{i + 1}</span>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
                 <div style={{ display: 'flex', gap: 48, marginTop: 24, flexWrap: 'wrap' }}>
                   <div>
-                    <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--color-accent)' }}>50%</div>
-                    <p style={{ margin: 0, fontSize: 13 }}>fewer manual calls</p>
+                    <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--color-accent)' }}>3×</div>
+                    <p style={{ margin: 0, fontSize: 13 }}>more policyholders reached per day</p>
                   </div>
                   <div>
-                    <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--color-accent)' }}>+3%</div>
-                    <p style={{ margin: 0, fontSize: 13 }}>more payments on time</p>
+                    <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--color-accent)' }}>60%</div>
+                    <p style={{ margin: 0, fontSize: 13 }}>lower cost per renewal call</p>
                   </div>
                 </div>
               </div>
@@ -488,7 +514,7 @@ export default function LandingPage() {
                 <h2>Bring us one call type.</h2>
                 <p>In a 30-minute demo, we'll run a live call in your language, on your use case.</p>
                 <Link to="/login" className="lp-btn-invert">
-                  Book a demo <ArrowRight size={16} />
+                  Get started <ArrowRight size={16} />
                 </Link>
               </div>
             </div>
@@ -499,7 +525,7 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="lp-footer">
         <div className="lp-container lp-footer-inner">
-          <VoxletLogo size={24} />
+          <SaysureLogo size={24} />
           <nav className="lp-footer-links" aria-label="Footer">
             {NAV_LINKS.map((l) => (
               <a key={l.href} href={l.href}>{l.label}</a>
